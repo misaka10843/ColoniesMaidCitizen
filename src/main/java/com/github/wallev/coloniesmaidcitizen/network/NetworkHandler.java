@@ -13,7 +13,7 @@ import java.util.Optional;
 
 
 public final class NetworkHandler {
-    private static final String VERSION = "1.0.0";
+    private static final String VERSION = "1.1.0";
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(ColoniesMaidCitizen.MOD_ID, "network"),
             () -> VERSION, it -> it.equals(VERSION), it -> it.equals(VERSION));

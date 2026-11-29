@@ -1,5 +1,6 @@
 package com.github.wallev.coloniesmaidcitizen;
 
+import com.github.wallev.coloniesmaidcitizen.config.AppearanceConfig;
 import com.github.wallev.coloniesmaidcitizen.config.RenderConfig;
 import com.github.wallev.coloniesmaidcitizen.init.CmcItems;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -14,5 +15,6 @@ public final class ColoniesMaidCitizen {
     public ColoniesMaidCitizen() {
         CmcItems.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, RenderConfig.init());
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, AppearanceConfig.SPEC);
     }
 }

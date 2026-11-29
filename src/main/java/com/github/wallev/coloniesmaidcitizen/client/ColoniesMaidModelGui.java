@@ -7,6 +7,7 @@ import com.github.tartaricacid.touhoulittlemaid.config.subconfig.MiscConfig;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.util.EntityCacheUtil;
 import com.github.wallev.coloniesmaidcitizen.handler.ICitizenMaid;
+import com.github.wallev.coloniesmaidcitizen.handler.YsmAppearance;
 import com.github.wallev.coloniesmaidcitizen.network.ColoniesMaidModelMessage;
 import com.github.wallev.coloniesmaidcitizen.network.ColoniesMaidSetModelRenderMessage;
 import com.github.wallev.coloniesmaidcitizen.network.NetworkHandler;
@@ -16,6 +17,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Checkbox;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -54,11 +56,18 @@ public class ColoniesMaidModelGui extends AbstractModelGui<AbstractEntityCitizen
                 NetworkHandler.sendToServer(new ColoniesMaidSetModelRenderMessage(entity.getId(), this.selected()));
             }
         });
+        if (YsmAppearance.isSupported()) {
+            var label = Component.translatable("gui.colonies_maidcitizen.ysm.title");
+            int buttonWidth = this.font.width(label) + 16;
+            addRenderableWidget(Button.builder(label, button -> getMinecraft().setScreen(new CitizenYsmScreen(this, entity)))
+                    .bounds((startX - 128 - buttonWidth) / 2, startY - 101, buttonWidth, 18).build());
+        }
     }
 
     @Override
     protected void drawLeftEntity(GuiGraphics graphics, int middleX, int middleY, float mouseX, float mouseY) {
-        float renderItemScale = CustomPackLoader.MAID_MODELS.getModelRenderItemScale(((ICitizenMaid) entity).mc$getCitizenMaidModelId());
+        String modelId = ((ICitizenMaid) entity).mc$getCitizenMaidModelId();
+        float renderItemScale = YsmAppearance.read(modelId) == null ? CustomPackLoader.MAID_MODELS.getModelRenderItemScale(modelId) : 1;
         InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, (middleX - 256 / 2) / 2, middleY + 90, (int) (45 * renderItemScale), (middleX - 256 / 2f) / 2 - mouseX, middleY + 80 - 40 - mouseY, entity);
     }
 
@@ -82,7 +91,7 @@ public class ColoniesMaidModelGui extends AbstractModelGui<AbstractEntityCitizen
     @Override
     protected void notifyModelChange(AbstractEntityCitizen citizen, MaidModelInfo info) {
         if (info.getEasterEgg() == null) {
-            NetworkHandler.sendToServer(new ColoniesMaidModelMessage(entity.getId(), info.getModelId()));
+            NetworkHandler.sendToServer(new ColoniesMaidModelMessage(entity.getId(), info.getModelId().toString()));
         }
     }
 

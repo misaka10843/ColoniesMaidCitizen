@@ -1,4 +1,7 @@
 {
+  "gui.colonies_maidcitizen.ysm.title": "YSM Model",
+  "gui.colonies_maidcitizen.ysm.model": "YSM model ID",
+  "gui.colonies_maidcitizen.ysm.texture": "YSM texture name",
   "item.colonies_maidcitizen.npc_tool": "§aNpc Tool",
   "item.colonies_maidcitizen.npc_tool.desc": "§7- Right-click on a resident to change skins, and Shift right-click on a resident to toggle the rendering of the maid model of a townsman\n§7- Currently, these settings can only be changed if the permission is set to Officer or Owner",
   "config.colonies_maidcitizen.render": "Render",
